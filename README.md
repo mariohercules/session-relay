@@ -10,11 +10,27 @@ The `pilot` spawns a worker, ends its turn, and sits idle; when the worker finis
 and sends `[spec] DONE — ...`, the message wakes the `pilot`, which dispatches the
 next stage. No polling anywhere.
 
+```mermaid
+sequenceDiagram
+    actor U as you
+    participant P as pilot (orchestrator)
+    participant S as spec
+    participant D as dev
+    participant Q as qa
+
+    U->>P: task
+    P->>+S: spawn (claude -p)
+    Note over P: idle — the next message wakes it
+    S-->>-P: [spec] DONE — summary
+    P->>+D: spawn (claude -p)
+    D-->>-P: [dev] DONE — summary
+    P->>+Q: spawn (claude -p)
+    Q-->>-P: [qa] DONE — verdict
+    P->>U: pipeline summary
 ```
-you ──task──▶ pilot ──spawn──▶ spec ──"[spec] DONE"──▶ pilot
-              pilot ──spawn──▶ dev  ──"[dev]  DONE"──▶ pilot
-              pilot ──spawn──▶ qa   ──"[qa]   DONE"──▶ pilot ──summary──▶ you
-```
+
+Solid arrows are process spawns; dashed arrows are cross-session messages. Each
+worker lives only for its own stage.
 
 The real artifacts (spec, code, QA report) travel through **files** in `work/`;
 cross-session messages carry text only (a summary plus file paths), which is all
