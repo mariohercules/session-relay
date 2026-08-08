@@ -1,0 +1,9 @@
+{
+  "crossSessionInbound": "accept",
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/spawn-worker.sh:*)",
+      "Bash(bash scripts/check-setup.sh:*)"
+    ]
+  }
+}
