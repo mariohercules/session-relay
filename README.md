@@ -1,5 +1,8 @@
 # session-relay
 
+[![CI](https://github.com/mariohercules/session-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/mariohercules/session-relay/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A linear pipeline of Claude Code sessions coordinated through
 [cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging):
 an interactive orchestrator session (`pilot`) drives headless workers
